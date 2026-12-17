@@ -46,7 +46,13 @@ export default function App() {
   }, [location.pathname]);
 
   return (
-    <div className={`spatial-viewport ${animClass}`} key={location.pathname}>
+    <div
+      className={`spatial-viewport ${animClass}`}
+      key={location.pathname}
+      onAnimationEnd={(e) => {
+        if (e.target === e.currentTarget) setAnimClass('');
+      }}
+    >
       <Routes location={location}>
         <Route path="/" element={<Home />} />
         <Route path="/bai-tap-1" element={<Ex1Intro />} />

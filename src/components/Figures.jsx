@@ -1,34 +1,79 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 const G = '#16a34a', R = '#dc2626', B = '#2563eb', P = '#7928ca', A = '#d97706';
 
 function Fig({ children, caption, viewBox = '0 0 360 200', maxWidth }) {
+  const [zoomed, setZoomed] = useState(false);
+
+  const openZoom = () => setZoomed(true);
+  const onKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openZoom();
+    }
+  };
+
   return (
-    <figure className="figure">
-      <svg
-        viewBox={viewBox}
-        role="img"
-        style={maxWidth ? { maxWidth } : undefined}
+    <>
+      <figure
+        className="figure zoomable"
+        role="button"
+        tabIndex={0}
+        onClick={openZoom}
+        onKeyDown={onKeyDown}
+        title="Click to zoom"
       >
-        {children}
-      </svg>
-      {caption && <figcaption>{caption}</figcaption>}
-    </figure>
+        <div className="figure-zoom-bar">
+          <span className="zoom-pill">Zoom</span>
+        </div>
+        <svg
+          viewBox={viewBox}
+          role="img"
+          style={maxWidth ? { maxWidth } : undefined}
+        >
+          {children}
+        </svg>
+        {caption && <figcaption>{caption}</figcaption>}
+      </figure>
+      <ImageLightbox
+        item={
+          zoomed
+            ? {
+                title: caption || 'Diagram',
+                caption,
+                render: () => (
+                  <svg viewBox={viewBox} role="img" className="lightbox-svg">
+                    {children}
+                  </svg>
+                ),
+              }
+            : null
+        }
+        onClose={() => setZoomed(false)}
+      />
+    </>
   );
 }
 
 export function ImageLightbox({ item, onClose }) {
   useEffect(() => {
     if (!item) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [item, onClose]);
 
   if (!item) return null;
-  return (
+
+  return createPortal(
     <div
       className="lightbox-backdrop"
       role="dialog"
@@ -44,11 +89,14 @@ export function ImageLightbox({ item, onClose }) {
           </button>
         </div>
         <div className="lightbox-body">
-          <img src={item.src} alt={item.title} />
-          {item.caption && <p className="visual-card-caption" style={{ marginTop: '0.6rem' }}>{item.caption}</p>}
+          <div className="lightbox-media">
+            {item.render ? item.render() : <img src={item.src} alt={item.title} />}
+          </div>
+          {item.caption && <p className="visual-card-caption lightbox-caption">{item.caption}</p>}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

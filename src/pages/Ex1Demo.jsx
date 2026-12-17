@@ -1,8 +1,33 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import SpatialNav from '../components/SpatialNav.jsx';
+import { ImageLightbox } from '../components/Figures.jsx';
 import { MODELS } from '../config/models.js';
 import { detect, normalizeEndpoint } from '../lib/api.js';
+
+function renderDetectionBoxes(dets, nat) {
+  if (!nat) return null;
+  return dets.map((d, i) => {
+    const topPct = (d.y1 / nat.h) * 100;
+    const labelInside = topPct < 8;
+    return (
+      <div
+        className="box"
+        key={i}
+        style={{
+          left: `${(d.x1 / nat.w) * 100}%`,
+          top: `${topPct}%`,
+          width: `${((d.x2 - d.x1) / nat.w) * 100}%`,
+          height: `${((d.y2 - d.y1) / nat.h) * 100}%`,
+        }}
+      >
+        <span className={labelInside ? 'label-inside' : ''}>
+          {d.label} {(d.confidence * 100).toFixed(1)}%
+        </span>
+      </div>
+    );
+  });
+}
 
 function Slider({ label, value, min, max, step, onChange }) {
   return (
@@ -37,6 +62,7 @@ export default function Ex1Demo() {
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+  const [zoomOpen, setZoomOpen] = useState(false);
 
   useEffect(() => () => {
     if (url) URL.revokeObjectURL(url);
@@ -203,33 +229,28 @@ export default function Ex1Demo() {
 
           <section className="panel stage">
             {url ? (
-              <div className="preview">
-                <img
-                  src={url}
-                  alt="Preview image"
-                  onLoad={(e) => setNat({ w: e.target.naturalWidth, h: e.target.naturalHeight })}
-                />
-                {nat &&
-                  dets.map((d, i) => {
-                    const topPct = (d.y1 / nat.h) * 100;
-                    const labelInside = topPct < 8;
-                    return (
-                      <div
-                        className="box"
-                        key={i}
-                        style={{
-                          left: `${(d.x1 / nat.w) * 100}%`,
-                          top: `${topPct}%`,
-                          width: `${((d.x2 - d.x1) / nat.w) * 100}%`,
-                          height: `${((d.y2 - d.y1) / nat.h) * 100}%`,
-                        }}
-                      >
-                        <span className={labelInside ? 'label-inside' : ''}>
-                          {d.label} {(d.confidence * 100).toFixed(1)}%
-                        </span>
-                      </div>
-                    );
-                  })}
+              <div className="preview-wrap">
+                <div
+                  className="preview zoomable"
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setZoomOpen(true)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setZoomOpen(true);
+                    }
+                  }}
+                  title="Click to zoom"
+                >
+                  <img
+                    src={url}
+                    alt="Preview image"
+                    onLoad={(e) => setNat({ w: e.target.naturalWidth, h: e.target.naturalHeight })}
+                  />
+                  {renderDetectionBoxes(dets, nat)}
+                </div>
+                <span className="hint preview-zoom-hint">Click image to zoom</span>
               </div>
             ) : (
               <p className="muted">Upload an image to start detection.</p>
@@ -298,6 +319,26 @@ export default function Ex1Demo() {
           </Link>
         </div>
       </main>
+
+      <ImageLightbox
+        item={
+          zoomOpen && url
+            ? {
+                title: file?.name ? `Detection Preview: ${file.name}` : 'Detection Preview',
+                caption: result
+                  ? `Model: ${MODELS.find((m) => m.id === result.modelId)?.name || currentModel.name} • ${dets.length} object(s) detected`
+                  : undefined,
+                render: () => (
+                  <div className="preview lightbox-preview">
+                    <img src={url} alt="Preview image" />
+                    {renderDetectionBoxes(dets, nat)}
+                  </div>
+                ),
+              }
+            : null
+        }
+        onClose={() => setZoomOpen(false)}
+      />
     </div>
   );
 }
