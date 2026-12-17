@@ -31,3 +31,10 @@ tools/yolo13/repo/
 .idea/
 .DS_Store
 Thumbs.db
+# Tài liệu / thư mục cá nhân, không thuộc web
+Mô tả hiện tại/
+CS221/
+
+# File trọng số model (nếu không cần đưa lên repo)
+*.pt
+*.onnx

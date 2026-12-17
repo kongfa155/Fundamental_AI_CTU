@@ -1,7 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=K2D:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=K2D:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,800&display=swap");
 
 :root {
-  --font-sans: 'K2D', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans:
+    "K2D", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    sans-serif;
 
   /* Colors */
   --blue-950: #0a0f1d;
@@ -38,9 +40,15 @@
   --bg-card: #ffffff;
 
   --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 6px 20px -2px rgba(15, 23, 42, 0.07), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 16px 36px -6px rgba(15, 23, 42, 0.1), 0 4px 10px -3px rgba(15, 23, 42, 0.05);
-  --shadow-hover: 0 20px 40px -10px rgba(37, 99, 235, 0.18), 0 8px 16px -6px rgba(15, 23, 42, 0.06);
+  --shadow-md:
+    0 6px 20px -2px rgba(15, 23, 42, 0.07),
+    0 2px 6px -2px rgba(15, 23, 42, 0.04);
+  --shadow-lg:
+    0 16px 36px -6px rgba(15, 23, 42, 0.1),
+    0 4px 10px -3px rgba(15, 23, 42, 0.05);
+  --shadow-hover:
+    0 20px 40px -10px rgba(37, 99, 235, 0.18),
+    0 8px 16px -6px rgba(15, 23, 42, 0.06);
 }
 
 * {
@@ -64,7 +72,10 @@ a {
   transition: all 0.2s ease;
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   font-family: var(--font-sans);
   color: var(--slate-900);
   font-weight: 700;
@@ -335,7 +346,12 @@ pre code,
   justify-content: center;
   padding: 2rem 5.5rem 5.5rem;
   overflow-x: hidden;
-  background: radial-gradient(circle at 50% 30%, #f0f7ff 0%, #f8fafc 60%, #edf4fc 100%);
+  background: radial-gradient(
+    circle at 50% 30%,
+    #f0f7ff 0%,
+    #f8fafc 60%,
+    #edf4fc 100%
+  );
 }
 
 /* Ambient Glow Blobs */
@@ -435,7 +451,19 @@ pre code,
 }
 
 .home-members-grid .sheet-member-name {
-  font-size: 1.02rem;
+  font-size: 0.95rem;
+}
+
+/* Màn hình rộng: giữ tên trên 1 dòng */
+@media (min-width: 1100px) {
+  .home-members-grid .sheet-member-card {
+    padding-left: 0.4rem;
+    padding-right: 0.4rem;
+  }
+
+  .home-members-grid .sheet-member-name {
+    white-space: nowrap;
+  }
 }
 
 /* Graffiti Title */
@@ -476,7 +504,8 @@ pre code,
   background: linear-gradient(135deg, #00c6ff 0%, #0072ff 45%, #7928ca 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(2px 3px 0px rgba(15, 23, 42, 0.95)) drop-shadow(0 10px 30px rgba(0, 114, 255, 0.35));
+  filter: drop-shadow(2px 3px 0px rgba(15, 23, 42, 0.95))
+    drop-shadow(0 10px 30px rgba(0, 114, 255, 0.35));
   transform: rotate(1.2deg);
   display: inline-block;
 }
@@ -563,11 +592,12 @@ pre code,
   -webkit-backdrop-filter: blur(16px);
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
   border: 1.5px solid var(--slate-200);
-  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.3s ease,
-              border-color 0.3s ease,
-              background 0.3s ease;
+  transition:
+    width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease;
   overflow: hidden;
   cursor: pointer;
   text-decoration: none;
@@ -859,8 +889,12 @@ pre code,
 }
 
 @keyframes backdropFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .about-bottom-sheet {
@@ -1113,7 +1147,8 @@ pre code,
   margin-bottom: 1.25rem;
 }
 
-.page ul, .page ol {
+.page ul,
+.page ol {
   font-size: 1.025rem;
   line-height: 1.8;
   color: var(--slate-700);
@@ -1265,7 +1300,10 @@ pre code,
   border-radius: 14px;
   padding: 1.25rem;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .figure.zoomable {
@@ -1341,7 +1379,8 @@ pre code,
   color: var(--slate-700);
 }
 
-.field select, .field input[type=file] {
+.field select,
+.field input[type="file"] {
   font-family: var(--font-sans);
   padding: 0.6rem 0.75rem;
   border: 1.5px solid var(--slate-200);
@@ -1994,11 +2033,25 @@ pre code,
   box-shadow: var(--shadow-sm);
 }
 
-.py-kw { color: #7c3aed; font-weight: 600; }
-.py-fn { color: #1d4ed8; font-weight: 600; }
-.py-str { color: #047857; }
-.py-cmt { color: #64748b; font-style: italic; }
-.py-cls { color: #b45309; font-weight: 600; }
+.py-kw {
+  color: #7c3aed;
+  font-weight: 600;
+}
+.py-fn {
+  color: #1d4ed8;
+  font-weight: 600;
+}
+.py-str {
+  color: #047857;
+}
+.py-cmt {
+  color: #64748b;
+  font-style: italic;
+}
+.py-cls {
+  color: #b45309;
+  font-weight: 600;
+}
 
 .logic-sub-item {
   margin-top: 1rem;
@@ -2049,7 +2102,10 @@ pre code,
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .visual-card.zoomable {
@@ -2387,7 +2443,8 @@ pre code,
     gap: 0.75rem;
   }
 
-  .spatial-col-left, .spatial-col-right {
+  .spatial-col-left,
+  .spatial-col-right {
     justify-content: center;
   }
 
@@ -2399,13 +2456,16 @@ pre code,
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .edge-btn-left, .edge-btn-right {
+  .edge-btn-left,
+  .edge-btn-right {
     height: 90px;
     width: 60px;
   }
 
-  .edge-btn-left:hover, .edge-btn-left:focus-within,
-  .edge-btn-right:hover, .edge-btn-right:focus-within {
+  .edge-btn-left:hover,
+  .edge-btn-left:focus-within,
+  .edge-btn-right:hover,
+  .edge-btn-right:focus-within {
     width: 320px;
     height: 155px;
   }
@@ -2415,7 +2475,8 @@ pre code,
     width: 240px;
   }
 
-  .edge-btn-bottom:hover, .edge-btn-bottom:focus-within {
+  .edge-btn-bottom:hover,
+  .edge-btn-bottom:focus-within {
     width: 330px;
   }
 
